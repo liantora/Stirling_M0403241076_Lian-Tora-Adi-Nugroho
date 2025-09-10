@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Lian Tora Adi Nugroho</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            position: relative;
+            overflow: hidden;
+
+            background-image: url('background-stars.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            height: 100%;
+        }
+
+        /* Gaya untuk teks di atas nama */
+        .pre-title-text {
+            font-size: 0.9em;
+            margin-bottom: 2em;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .name-text {
+            font-size: 3em;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        .id-text, .additional-info-text {
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        #play-music-button {
+            cursor: pointer;
+            font-size: 1em;
+            color: #eee;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 1.5em;
+            transition: all 0.3s ease;
+            user-select: none;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap; 
+        }
+
+        #play-music-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        #play-music-button.playing {
+            color: #5cb85c;
+        }
+
+        #play-music-button.playing:hover {
+            background-color: rgba(92, 184, 92, 0.1);
+        }
+
+        .status-text {
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        .dot {
+            font-weight: bold;
+            font-size: 1.2em;
+            line-height: 1;
+            margin: 0 1px;
+            opacity: 0;
+            transform: translateY(0);
+        }
+
+        @keyframes bouncing-dot {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        #play-music-button.playing .status-text {
+            opacity: 1;
+        }
+        #play-music-button.playing .dot {
+            opacity: 1;
+            animation: bouncing-dot 1.4s infinite;
+        }
+
+        #play-music-button.playing .dot:nth-child(2) { animation-delay: 0.2s; }
+        #play-music-button.playing .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        .instagram-icon-positioning {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 85%;
+        }
+        
+        .instagram-icon-img {
+            width: 60px;
+            height: auto;
+            padding: 5px;
+            box-sizing: content-box;
+        }
+
+        .bottom-left, .bottom-right {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9em;
+            opacity: 0.7;
+            color: white; /* Perbaikan agar teks tidak berwarna biru */
+        }
+
+        .bottom-left {
+            left: 20px;
+        }
+
+        .bottom-right {
+            right: 20px;
+        }
+
+        .bottom-left a, .bottom-right a {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <audio id="background-music" loop>
+        <source src="Asleep In Space.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div class="container">
+        <p class="pre-title-text">Aku adalah mahasiswa Ilmu komputer yang baru belajar ngoding dan ingin terus lebih baik setiap harinya</p>
+        
+        <h1 class="name-text">Lian Tora<br>Adi Nugroho</h1>
+        <p class="id-text">M0403241076</p>
+        
+        <p class="additional-info-text">Ilmu Komputer</p>
+        <p class="additional-info-text">Proxy Stirling</p>
+
+        <div id="play-music-button">
+            Asleep in Space - 
+            <span class="status-text">click to play</span>
+            <span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+    </div>
+
+    <a href="https://instagram.com/lian_tora" class="instagram-icon-positioning" target="_blank">
+        <img src="instagram-icon.png" alt="Instagram" class="instagram-icon-img">
+    </a>
+
+    <div class="bottom-left">
+        <a href="#" class="icon-link">Assisted by Gemini</a>
+    </div>
+
+    <div class="bottom-right">
+        <a href="#" class="icon-link">Designed by Tora</a>
+    </div>
+
+    <script>
+        const music = document.getElementById('background-music');
+        const playButton = document.getElementById('play-music-button');
+        const statusText = playButton.querySelector('.status-text');
+        let isPlaying = false; 
+
+        playButton.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                playButton.classList.remove('playing');
+                statusText.textContent = "click to play";
+            } else {
+                music.play().catch(error => {
+                    console.log('Autoplay was prevented. User interaction needed:', error);
+                });
+                playButton.classList.add('playing');
+                statusText.textContent = "playing";
+            }
+            isPlaying = !isPlaying;
+        });
+
+        music.addEventListener('play', () => {
+            playButton.classList.add('playing');
+            statusText.textContent = "playing";
+            isPlaying = true;
+        });
+
+        music.addEventListener('pause', () => {
+            playButton.classList.remove('playing');
+            statusText.textContent = "click to play";
+            isPlaying = false;
+        });
+
+        music.addEventListener('ended', () => {
+            playButton.classList.remove('playing');
+            statusText.textContent = "click to play";
+            isPlaying = false;
+        });
+    </script>
+</body>
+</html>
